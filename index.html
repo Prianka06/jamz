@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jamz - Listen Together</title>
+    <meta name="description" content="Host a music party from anywhere. Synchronized playback for everyone.">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#00d4ff">
+</head>
+<body>
+    <div class="container" style="flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; min-height: 100vh;">
+        <header class="fade-in" style="margin-bottom: 2rem;">
+            <h1 style="font-size: 3.5rem; margin-bottom: 0.5rem; background: linear-gradient(to right, #fff, #00d4ff); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">JAMZ</h1>
+            <p style="font-size: 1.25rem; color: var(--text-secondary);">Listen Together. Anytime.</p>
+        </header>
+
+        <main class="fade-in" style="animation-delay: 0.2s; width: 100%; max-width: 400px;">
+            <div class="glass-panel" style="display: flex; flex-direction: column; gap: 16px;">
+                <a href="create.html" class="btn btn-primary" style="width: 100%;">Create Room</a>
+                <a href="join.html" class="btn btn-secondary" style="width: 100%;">Join Room</a>
+            </div>
+        </main>
+
+        <footer class="fade-in" style="animation-delay: 0.4s; margin-top: 3rem; color: var(--text-secondary); font-size: 0.9rem;">
+            <p>&copy; 2025 Jamz App</p>
+        </footer>
+    </div>
+    <script src="js/app.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('./sw.js')
+                .then(reg => console.log('SW registered', reg))
+                .catch(err => console.log('SW failed', err));
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Join Room - Jamz</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <nav style="padding: 20px;">
+        <div class="container">
+            <a href="index.html" style="font-weight: 700; font-size: 1.5rem; color: #fff;">JAMZ</a>
+        </div>
+    </nav>
+
+    <div class="container flex-center" style="flex: 1; min-height: 80vh;">
+        <div class="glass-panel fade-in" style="width: 100%; max-width: 400px;">
+            <h2 style="margin-bottom: 24px; text-align: center;">Join the Vibe</h2>
+            <form id="join-form" style="display: flex; flex-direction: column; gap: 16px;">
+                <div class="form-group">
+                    <label
+                        style="display: block; margin-bottom: 8px; font-size: 0.9rem; color: var(--text-secondary);">Room
+                        Code</label>
+                    <input type="text" id="room-code" placeholder="ENTER CODE"
+                        style="text-transform: uppercase; letter-spacing: 2px;" required>
+                </div>
+                <div class="form-group">
+                    <label
+                        style="display: block; margin-bottom: 8px; font-size: 0.9rem; color: var(--text-secondary);">Your
+                        Nickname</label>
+                    <input type="text" id="user-name" placeholder="Guest Listener" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="margin-top: 8px;">Enter Create</button>
+            </form>
+        </div>
+    </div>
+    <script src="js/app.js"></script>
+    <script>
+        document.getElementById('join-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const code = document.getElementById('room-code').value.toUpperCase();
+            const name = document.getElementById('user-name').value;
+
+            if (code.length < 3) {
+                alert("Invalid Room Code");
+                return;
+            }
+
+            localStorage.setItem('jamz_username', name);
+            window.location.href = `room.html?id=${code}&role=listener`;
+        });
+    </script>
+</body>
+
+</html>
